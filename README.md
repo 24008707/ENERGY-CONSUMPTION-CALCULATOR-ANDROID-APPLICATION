@@ -60,6 +60,51 @@ Cost = Energy Consumption × Tariff per Unit
 11.	Display the estimated electricity cost.
 12.	Stop.
 
+# PROGRAM
+
+MainActivity.kt
+
+{ package com.example.simplecalc // keep the package name Android Studio generated
+
+import android.os.Bundle import android.widget.Button import android.widget.EditText import android.widget.TextView import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    setContentView(R.layout.activity_main)
+
+    val n1 = findViewById<EditText>(R.id.num1)
+    val n2 = findViewById<EditText>(R.id.num2)
+    val result = findViewById<TextView>(R.id.result)
+
+    fun calculate(op: Char) {
+        val a = n1.text.toString().toDoubleOrNull()
+        val b = n2.text.toString().toDoubleOrNull()
+        if (a == null || b == null) {
+            result.text = "Enter both numbers"
+            return
+        }
+        val answer = when (op) {
+            '+' -> a + b
+            '-' -> a - b
+            '*' -> a * b
+            else -> {
+                if (b == 0.0) { result.text = "Cannot divide by 0"; return }
+                a / b
+            }
+        }
+        result.text = "Result: $answer"
+    }
+
+    findViewById<Button>(R.id.btnAdd).setOnClickListener { calculate('+') }
+    findViewById<Button>(R.id.btnSub).setOnClickListener { calculate('-') }
+    findViewById<Button>(R.id.btnMul).setOnClickListener { calculate('*') }
+    findViewById<Button>(R.id.btnDiv).setOnClickListener { calculate('/') }
+}
+}
+
+}
 # EXPECTED OUTPUT
 ENERGY CONSUMPTION CALCULATOR
 
